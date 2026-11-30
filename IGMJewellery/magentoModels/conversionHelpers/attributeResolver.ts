@@ -1,5 +1,5 @@
 import { AttributeOption } from "@/magentoModels/seller.model";
-import { API_ACCESS_TOKEN, API_BASE_URL, API_ENDPOINTS } from "@/store/newApis/apiUrl.const";
+import { API_CLIENT_IDENTIFIER, API_BASE_URL, API_ENDPOINTS } from "@/store/newApis/apiUrl.const";
 
 /**
  * AttributeResolver - Caches and resolves Magento custom_attributes to human-readable labels
@@ -53,7 +53,7 @@ class AttributeResolverService {
           `${API_BASE_URL}${API_ENDPOINTS.ATTRIBUTE_OPTIONS(attributeCode)}`,
           {
             headers: {
-              "Authorization": `Bearer ${API_ACCESS_TOKEN}`,
+              "Authorization": `Bearer ${API_CLIENT_IDENTIFIER}`,
               "Content-Type": "application/json",
             },
           }

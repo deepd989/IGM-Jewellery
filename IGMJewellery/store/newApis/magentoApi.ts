@@ -1,7 +1,7 @@
 import { MagentoProduct } from "@/magentoModels/product.model";
 import { AttributeOption, SellerListResponse } from "@/magentoModels/seller.model";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { API_ACCESS_TOKEN, API_BASE_URL, API_ENDPOINTS } from "./apiUrl.const";
+import { API_CLIENT_IDENTIFIER, API_BASE_URL, API_ENDPOINTS } from "./apiUrl.const";
 
 /**
  * Magento API Service
@@ -12,7 +12,7 @@ export const magentoApiService = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: API_BASE_URL,
     prepareHeaders: (headers) => {
-      headers.set("Authorization", `Bearer ${API_ACCESS_TOKEN}`);
+      headers.set("Authorization", `Bearer ${API_CLIENT_IDENTIFIER}`);
       headers.set("Content-Type", "application/json");
       return headers;
     },
