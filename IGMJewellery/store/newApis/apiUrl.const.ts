@@ -6,8 +6,8 @@ export const WRAPPER_API = "https://igm-api-4npg.onrender.com"; // Change to you
 //
 // export const WRAPPER_API = "http://localhost:3000"; // Change to your backend URL if different
 
-// Access token for API authentication
-export const API_ACCESS_TOKEN = "i3c179msh3zyik4943d2cepu3l0hxezg";
+// client identifier for API authentication
+export const API_CLIENT_IDENTIFIER = "i3c179msh3zyik4943d2cepu3l0hxezg";
 
 // API Endpoints
 export const API_ENDPOINTS = {
