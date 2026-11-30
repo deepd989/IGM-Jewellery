@@ -269,7 +269,10 @@ function ClassicProfileScreen() {
         <View style={styles.footerLinks}>
           {[
             { title: "Privacy Policies", path: "/profile/privacy-policies" },
-            { title: "Terms of Use" },
+            {
+              title: "Terms of Use",
+              path: "/profile/privacy-policies?tab=terms",
+            },
           ].map((link) => (
             <HapticButton
               key={link.title}

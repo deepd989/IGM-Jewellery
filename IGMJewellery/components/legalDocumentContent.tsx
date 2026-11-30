@@ -1,12 +1,47 @@
+import { LegalDocumentHeader, PolicyBlock } from "@/constants/legalDocument";
 import {
   PRIVACY_POLICY_BLOCKS,
   PRIVACY_POLICY_HEADER,
-  PolicyBlock,
 } from "@/constants/privacyPolicy";
+import {
+  TERMS_OF_USE_BLOCKS,
+  TERMS_OF_USE_HEADER,
+} from "@/constants/termsOfUse";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-export type PrivacyPolicyPalette = {
+export type LegalDocumentId = "privacy" | "terms";
+
+/**
+ * The documents shown as tabs on the policies screen, in tab order. `title`
+ * is the screen header while that tab is open.
+ */
+export const LEGAL_DOCUMENTS: {
+  id: LegalDocumentId;
+  title: string;
+  header: LegalDocumentHeader;
+  blocks: PolicyBlock[];
+}[] = [
+  {
+    id: "privacy",
+    title: "Privacy Policy",
+    header: PRIVACY_POLICY_HEADER,
+    blocks: PRIVACY_POLICY_BLOCKS,
+  },
+  {
+    id: "terms",
+    title: "Terms of Use",
+    header: TERMS_OF_USE_HEADER,
+    blocks: TERMS_OF_USE_BLOCKS,
+  },
+];
+
+/** Resolves a `?tab=` route param to a document, defaulting to the first. */
+export function legalDocumentFor(id: unknown) {
+  return LEGAL_DOCUMENTS.find((doc) => doc.id === id) ?? LEGAL_DOCUMENTS[0];
+}
+
+export type LegalDocumentPalette = {
   /** Titles, section headings and bold spans. */
   heading: string;
   /** Body copy. */
@@ -18,22 +53,29 @@ export type PrivacyPolicyPalette = {
 };
 
 /**
- * Renders the Elanzia privacy policy (constants/privacyPolicy.ts) in the
- * colours of whichever storefront hosts it.
+ * Renders one of the Elanzia legal documents (LEGAL_DOCUMENTS) in the colours
+ * of whichever storefront hosts it.
  */
-export default function PrivacyPolicyContent({
+export default function LegalDocumentContent({
+  documentId,
   palette,
 }: {
-  palette: PrivacyPolicyPalette;
+  documentId: LegalDocumentId;
+  palette: LegalDocumentPalette;
 }) {
-  const { title, brand, tagline, details } = PRIVACY_POLICY_HEADER;
+  const { header, blocks } = legalDocumentFor(documentId);
+  const { title, brand, taglines, details } = header;
 
   return (
     <View>
       <View style={styles.titleBlock}>
         <Text style={[styles.title, { color: palette.heading }]}>{title}</Text>
         <Text style={[styles.brand, { color: palette.accent }]}>{brand}</Text>
-        <Text style={[styles.tagline, { color: palette.body }]}>{tagline}</Text>
+        {taglines.map((tagline) => (
+          <Text key={tagline} style={[styles.tagline, { color: palette.body }]}>
+            {tagline}
+          </Text>
+        ))}
         <View style={styles.details}>
           {details.map(({ label, value }) => (
             <Text key={label} style={[styles.detail, { color: palette.body }]}>
@@ -46,7 +88,7 @@ export default function PrivacyPolicyContent({
         </View>
       </View>
 
-      {PRIVACY_POLICY_BLOCKS.map((block, index) => (
+      {blocks.map((block, index) => (
         <PolicyBlockView key={index} block={block} palette={palette} />
       ))}
     </View>
@@ -58,7 +100,7 @@ function PolicyBlockView({
   palette,
 }: {
   block: PolicyBlock;
-  palette: PrivacyPolicyPalette;
+  palette: LegalDocumentPalette;
 }) {
   switch (block.type) {
     case "heading":
@@ -151,13 +193,52 @@ function PolicyBlockView({
         </View>
       );
     }
+
+    case "definitions":
+      // A two-column glossary: the term on its own line, its meaning beneath,
+      // so long terms and long meanings both get the full width.
+      return (
+        <View style={styles.definitions}>
+          {block.items.map(({ term, meaning }) => (
+            <View
+              key={term}
+              style={[styles.definition, { borderLeftColor: palette.accent }]}
+            >
+              <Text style={[styles.definitionTerm, { color: palette.heading }]}>
+                {term}
+              </Text>
+              <Text style={[styles.definitionMeaning, { color: palette.body }]}>
+                {meaning}
+              </Text>
+            </View>
+          ))}
+        </View>
+      );
   }
 }
 
 const styles = StyleSheet.create({
+  definitions: {
+    gap: 12,
+    marginTop: 4,
+    marginBottom: 12,
+  },
+  definition: {
+    borderLeftWidth: 2,
+    paddingLeft: 12,
+  },
+  definitionTerm: {
+    fontSize: 13,
+    fontWeight: "700",
+    lineHeight: 20,
+  },
+  definitionMeaning: {
+    fontSize: 13,
+    lineHeight: 21,
+  },
   titleBlock: {
     alignItems: "center",
-    marginBottom: 4,
+    marginBottom: 16,
   },
   title: {
     fontSize: 20,

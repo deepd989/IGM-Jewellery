@@ -1,26 +1,17 @@
 /**
  * Elanzia Privacy Policy, transcribed from "Elanzia Privacy Policy_24.09.2026.docx".
- * Content is kept verbatim; only its structure is encoded here so the
- * screens in app/profile/privacy-policies.tsx and
- * app/luxury/profile/privacy-policies.tsx can format it.
+ * Content is kept verbatim; only its structure is encoded here so
+ * components/legalDocumentContent.tsx can format it.
  */
 
-export type PolicyRun = { text: string; bold?: boolean };
+import { LegalDocumentHeader, PolicyBlock } from "./legalDocument";
 
-export type PolicyBlock =
-  | { type: "heading"; text: string }
-  | { type: "subheading"; text: string }
-  | { type: "paragraph"; text: string }
-  | { type: "paragraph"; runs: PolicyRun[] }
-  | { type: "item"; marker: string; text: string }
-  | { type: "bullet"; text: string }
-  | { type: "table"; headers: string[]; rows: string[][] };
-
-export const PRIVACY_POLICY_HEADER = {
+export const PRIVACY_POLICY_HEADER: LegalDocumentHeader = {
   title: "PRIVACY POLICY",
   brand: "ELANZIA",
-  tagline:
+  taglines: [
     "A Jewellery Marketplace owned and operated by India Gold Metaverse Limited",
+  ],
   details: [
     {
       label: "Effective Date",
@@ -34,7 +25,7 @@ export const PRIVACY_POLICY_HEADER = {
       label: "Last Updated",
       value: "30th November 2026",
     },
-  ] as { label: string; value: string }[],
+  ],
 };
 
 export const PRIVACY_POLICY_BLOCKS: PolicyBlock[] = [

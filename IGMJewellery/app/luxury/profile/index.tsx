@@ -132,6 +132,7 @@ const FOOTER_LINKS: LuxuryProfileMenuItem[] = [
     id: "terms",
     title: "Terms of Use",
     icon: "document-text-outline",
+    path: "/profile/privacy-policies?tab=terms",
   },
 ];
 
